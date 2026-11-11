@@ -5,7 +5,7 @@ info:
 
 http:
   method: DELETE
-  url: "{{baseAssetsUrl}}/01a19c57-9a8c-770c-bcb9-7a793612ee0e"
+  url: "{{baseAssetsUrl}}/01a1c9de-64ae-7d1f-bdb5-53a6478d9938"
   auth: inherit
 
 settings:

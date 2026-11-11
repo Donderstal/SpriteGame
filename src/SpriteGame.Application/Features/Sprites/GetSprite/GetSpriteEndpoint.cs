@@ -2,6 +2,8 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Routing;
+using SpriteGame.Application.Dtos;
+using SpriteGame.Application.Responses;
 
 namespace SpriteGame.Application.Features.Sprites.GetSprite;
 
@@ -9,7 +11,7 @@ public static class GetSpriteEndpoint
 {
     public static RouteGroupBuilder MapGetSpriteEndpoint(this RouteGroupBuilder endpointGroupBuilder)
     {
-        endpointGroupBuilder.MapGet("/{id}", HandleRequest);
+        endpointGroupBuilder.MapGet("/{id}", HandleRequest).WithName(SpriteEndpointConstants.GetSprite);
         return endpointGroupBuilder;
     }
     
@@ -19,6 +21,6 @@ public static class GetSpriteEndpoint
         
         return spriteDto == null 
             ? Results.NotFound() 
-            : Results.Ok(new GetSpriteResponse(spriteDto));
+            : Results.Ok(new GetEntityResponse<SpriteDto>(spriteDto));
     }
 }

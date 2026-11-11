@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using SpriteGame.Application.Responses;
 using SpriteGame.Domain.Enums;
 
 namespace Editor.Features.Assets.PostAsset;
@@ -23,7 +24,11 @@ public static class PostAssetEndpoint
 
         
         var newId = await useCase.Handle(request, ct);
-        return Results.Ok(new PostAssetResponse(newId));
+        return Results.CreatedAtRoute(
+            AssetEndpointConstants.GetAsset,
+            new { id = newId },
+            new PostEntityResponse(newId)
+        );
     }
     
     private static bool ValidateIncoming(PostAssetRequest request)

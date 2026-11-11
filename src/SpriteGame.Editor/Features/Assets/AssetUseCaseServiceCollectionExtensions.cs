@@ -5,7 +5,7 @@ using Editor.Features.Assets.PostAsset;
 
 namespace Editor.Features.Assets;
 
-public static class AssetUseCaseServiceCollectionExtensions
+internal static class AssetUseCaseServiceCollectionExtensions
 {
     public static IServiceCollection AddAssetUseCases(this IServiceCollection services)
     {

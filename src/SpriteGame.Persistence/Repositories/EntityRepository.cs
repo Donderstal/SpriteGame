@@ -60,6 +60,11 @@ public class EntityRepository<T>(SpriteGameDbContext dbContext) : IEntityReposit
     {
         dbContext.Set<T>().RemoveRange(entities);
     }
+
+    public void Update(T entity)
+    {
+        dbContext.Set<T>().Update(entity);
+    }
     
     public async Task SaveChangesAsync(CancellationToken ct = default)
     { 

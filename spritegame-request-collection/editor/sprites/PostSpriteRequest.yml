@@ -1,0 +1,26 @@
+info:
+  name: PostSpriteRequest
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{baseSpritesUrl}}"
+  body:
+    type: json
+    data: |-
+      {
+        "SpriteSheetId": "01a1c9de-e8d2-76a2-accb-e8b77f2be491",
+        "Name": "Nice-Sprite",
+        
+        "HasCollision": true,
+        "VerticallyAligned": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

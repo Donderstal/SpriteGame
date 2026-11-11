@@ -1,12 +1,14 @@
 using Editor.Features.Assets;
+using Editor.Features.Sprites;
 
 namespace Editor.Features;
 
-public static class UseCaseServiceCollectionExtensions
+internal static class UseCaseServiceCollectionExtensions
 {
     public static IServiceCollection AddUseCases(this IServiceCollection services)
     {
-        services.AddAssetUseCases();
+        services.AddAssetUseCases()
+            .AddSpriteUseCases();
         
         return services;
     }

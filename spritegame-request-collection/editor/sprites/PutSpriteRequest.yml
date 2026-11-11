@@ -1,0 +1,26 @@
+info:
+  name: PutSpriteRequest
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: "{{baseSpritesUrl}}/01a1ca03-2157-7c2e-a74e-98cfe0d44f78"
+  body:
+    type: json
+    data: |-
+      {
+        "SpriteSheetId": "01a1ca03-2157-7c2e-a74e-98cfe0d44f78",
+        "Name": "Nice-Sprite",
+        
+        "HasCollision": false,
+        "VerticallyAligned": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

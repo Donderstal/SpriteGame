@@ -21,6 +21,8 @@ public interface IEntityRepository<T> where T : class, IEntity
     void Delete(T entity);
     
     void DeleteRange(IEnumerable<T> entities);
+
+    void Update(T entity);
     
     Task SaveChangesAsync(CancellationToken ct = default);
 }
