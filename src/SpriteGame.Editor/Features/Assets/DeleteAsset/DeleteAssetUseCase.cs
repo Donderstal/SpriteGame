@@ -1,3 +1,4 @@
+using SpriteGame.Application.Features.Generic.DeleteEntity;
 using SpriteGame.Application.Services;
 using SpriteGame.Domain.Entities.Assets;
 using SpriteGame.Persistence.Repositories;
@@ -7,7 +8,7 @@ namespace Editor.Features.Assets.DeleteAsset;
 public class DeleteAssetUseCase(
     FileStorageService fileStorageService,
     IEntityRepository<Asset> assetRepository    
-) {
+) : IDeleteEntityUseCase {
     public async Task<bool> Handle(Guid assetId, CancellationToken ct)
     {
         var assetEntity = await assetRepository.GetByIdAsync(assetId);

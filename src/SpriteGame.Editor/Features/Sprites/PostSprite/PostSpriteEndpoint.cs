@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using SpriteGame.Application.Features.Sprites;
 using SpriteGame.Application.Responses;
+using SpriteGame.Domain.Constants;
 using SpriteGame.Persistence.Exceptions;
 
 namespace Editor.Features.Sprites.PostSprite;
@@ -26,7 +26,7 @@ public static class PostSpriteEndpoint
         }
         
         return Results.CreatedAtRoute(
-            SpriteEndpointConstants.GetSprite,
+            EndpointNameConstants.GetSprite,
             new { id = newId },
             new PostEntityResponse(newId)
         );

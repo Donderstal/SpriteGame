@@ -1,3 +1,4 @@
+using SpriteGame.Application.Features.Generic.DeleteEntity;
 using SpriteGame.Domain.Entities.Sprites;
 using SpriteGame.Persistence.Repositories;
 
@@ -5,7 +6,7 @@ namespace Editor.Features.Sprites.DeleteSprite;
 
 public class DeleteSpriteUseCase(
     IEntityRepository<Sprite> spriteRepository
-) {
+) : IDeleteEntityUseCase {
     public async Task<bool> Handle(Guid spriteId, CancellationToken ct)
     {
         var spriteEntity = await spriteRepository.GetByIdAsync(spriteId);

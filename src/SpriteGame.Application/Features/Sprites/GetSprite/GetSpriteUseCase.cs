@@ -1,4 +1,5 @@
 using SpriteGame.Application.Dtos;
+using SpriteGame.Application.Features.Generic.GetEntity;
 using SpriteGame.Application.Mappers;
 using SpriteGame.Application.Services;
 using SpriteGame.Domain.Entities.Animations;
@@ -11,8 +12,8 @@ public class GetSpriteUseCase(
     FileStorageService fileStorageService,
     IEntityRepository<Sprite> spriteRepository,
     IEntityRepository<Animation> animationRepository
-) {
-    public async Task<SpriteDto?> Handle(Guid spriteId, CancellationToken cancellationToken)
+) : IGetEntityUseCase<SpriteDto> {
+    public async Task<SpriteDto?> Handle(Guid spriteId, CancellationToken cancellationToken) 
     {
         var spriteEntity = await spriteRepository.GetByIdAsync(
             spriteId, 

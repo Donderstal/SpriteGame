@@ -1,6 +1,5 @@
 using Editor.Features;
 using SpriteGame.Application;
-using SpriteGame.Application.Features;
 using SpriteGame.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -36,7 +35,6 @@ app.MapDefaultEndpoints();
 
 await app.MigrateDbAsync();
 
-app.MapSharedEndpoints();
 app.MapEndpoints();
 
 app.Run();

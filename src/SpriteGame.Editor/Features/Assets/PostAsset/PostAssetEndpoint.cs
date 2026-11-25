@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using SpriteGame.Application.Responses;
+using SpriteGame.Domain.Constants;
 using SpriteGame.Domain.Enums;
 
 namespace Editor.Features.Assets.PostAsset;
@@ -19,17 +20,18 @@ public static class PostAssetEndpoint
         if(!ValidateIncoming(request))
             return Results.BadRequest(
                 $"Invalid contentType {request.File.ContentType} for assetType {request.Type.ToString()}." +
-                $" Ensure wav or mp3 for audio and png for other images."
+                $" Ensure wav or mp3 for audio and png for images."
             );
 
         
         var newId = await useCase.Handle(request, ct);
         return Results.CreatedAtRoute(
-            AssetEndpointConstants.GetAsset,
+            EndpointNameConstants.GetAsset,
             new { id = newId },
             new PostEntityResponse(newId)
         );
     }
+    
     
     private static bool ValidateIncoming(PostAssetRequest request)
     {

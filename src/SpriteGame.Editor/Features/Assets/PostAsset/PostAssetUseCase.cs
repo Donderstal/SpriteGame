@@ -1,6 +1,7 @@
 using SpriteGame.Application.Exceptions;
 using SpriteGame.Application.Services;
 using SpriteGame.Domain.Entities.Assets;
+using SpriteGame.Domain.Enums;
 using SpriteGame.Persistence.Repositories;
 
 namespace Editor.Features.Assets.PostAsset;
