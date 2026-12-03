@@ -12,17 +12,15 @@ namespace SpriteGame.Persistence.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "Animations",
+                name: "AnimationSets",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
-                    Name = table.Column<string>(type: "text", nullable: false),
-                    Type = table.Column<int>(type: "integer", nullable: false),
-                    Direction = table.Column<int>(type: "integer", nullable: false)
+                    Name = table.Column<string>(type: "text", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Animations", x => x.Id);
+                    table.PrimaryKey("PK_AnimationSets", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -77,23 +75,22 @@ namespace SpriteGame.Persistence.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "AnimationFrames",
+                name: "Animations",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
-                    AnimationId = table.Column<Guid>(type: "uuid", nullable: false),
-                    X = table.Column<int>(type: "integer", nullable: false),
-                    Y = table.Column<int>(type: "integer", nullable: false),
-                    Width = table.Column<int>(type: "integer", nullable: false),
-                    Height = table.Column<int>(type: "integer", nullable: false)
+                    AnimationSetId = table.Column<Guid>(type: "uuid", nullable: false),
+                    Name = table.Column<string>(type: "text", nullable: false),
+                    Type = table.Column<int>(type: "integer", nullable: false),
+                    Direction = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_AnimationFrames", x => x.Id);
+                    table.PrimaryKey("PK_Animations", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_AnimationFrames_Animations_AnimationId",
-                        column: x => x.AnimationId,
-                        principalTable: "Animations",
+                        name: "FK_Animations_AnimationSets_AnimationSetId",
+                        column: x => x.AnimationSetId,
+                        principalTable: "AnimationSets",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -172,6 +169,28 @@ namespace SpriteGame.Persistence.Migrations
                         column: x => x.InteractionId,
                         principalTable: "Interactions",
                         principalColumn: "Id");
+                });
+
+            migrationBuilder.CreateTable(
+                name: "AnimationFrames",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
+                    AnimationId = table.Column<Guid>(type: "uuid", nullable: false),
+                    X = table.Column<int>(type: "integer", nullable: false),
+                    Y = table.Column<int>(type: "integer", nullable: false),
+                    Width = table.Column<int>(type: "integer", nullable: false),
+                    Height = table.Column<int>(type: "integer", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AnimationFrames", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_AnimationFrames_Animations_AnimationId",
+                        column: x => x.AnimationId,
+                        principalTable: "Animations",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -347,24 +366,24 @@ namespace SpriteGame.Persistence.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "SpriteAnimations",
+                name: "SpriteAnimationSets",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
                     SpriteId = table.Column<Guid>(type: "uuid", nullable: false),
-                    AnimationId = table.Column<Guid>(type: "uuid", nullable: false)
+                    AnimationSetId = table.Column<Guid>(type: "uuid", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_SpriteAnimations", x => x.Id);
+                    table.PrimaryKey("PK_SpriteAnimationSets", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_SpriteAnimations_Animations_AnimationId",
-                        column: x => x.AnimationId,
-                        principalTable: "Animations",
+                        name: "FK_SpriteAnimationSets_AnimationSets_AnimationSetId",
+                        column: x => x.AnimationSetId,
+                        principalTable: "AnimationSets",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_SpriteAnimations_Sprites_SpriteId",
+                        name: "FK_SpriteAnimationSets_Sprites_SpriteId",
                         column: x => x.SpriteId,
                         principalTable: "Sprites",
                         principalColumn: "Id",
@@ -534,6 +553,11 @@ namespace SpriteGame.Persistence.Migrations
                 column: "AnimationId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Animations_AnimationSetId",
+                table: "Animations",
+                column: "AnimationSetId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Conditions_InteractionId",
                 table: "Conditions",
                 column: "InteractionId");
@@ -650,13 +674,13 @@ namespace SpriteGame.Persistence.Migrations
                 column: "SpriteId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_SpriteAnimations_AnimationId",
-                table: "SpriteAnimations",
-                column: "AnimationId");
+                name: "IX_SpriteAnimationSets_AnimationSetId",
+                table: "SpriteAnimationSets",
+                column: "AnimationSetId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_SpriteAnimations_SpriteId",
-                table: "SpriteAnimations",
+                name: "IX_SpriteAnimationSets_SpriteId",
+                table: "SpriteAnimationSets",
                 column: "SpriteId");
 
             migrationBuilder.CreateIndex(
@@ -793,10 +817,13 @@ namespace SpriteGame.Persistence.Migrations
                 name: "PlayerInteractions");
 
             migrationBuilder.DropTable(
-                name: "SpriteAnimations");
+                name: "SpriteAnimationSets");
 
             migrationBuilder.DropTable(
                 name: "TileSheets");
+
+            migrationBuilder.DropTable(
+                name: "Animations");
 
             migrationBuilder.DropTable(
                 name: "EventScenes");
@@ -814,7 +841,7 @@ namespace SpriteGame.Persistence.Migrations
                 name: "Item");
 
             migrationBuilder.DropTable(
-                name: "Animations");
+                name: "AnimationSets");
 
             migrationBuilder.DropTable(
                 name: "Conditions");

@@ -1,3 +1,4 @@
+using Editor.Features.AnimationSets;
 using Editor.Features.Assets;
 using Editor.Features.Sprites;
 
@@ -7,7 +8,8 @@ internal static class UseCaseServiceCollectionExtensions
 {
     public static IServiceCollection AddUseCases(this IServiceCollection services)
     {
-        services.AddAssetUseCases()
+        services.AddAnimationSetUseCases()
+            .AddAssetUseCases()
             .AddSpriteUseCases();
         
         return services;

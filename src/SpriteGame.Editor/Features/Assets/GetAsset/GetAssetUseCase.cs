@@ -11,12 +11,12 @@ public class GetAssetUseCase(
     FileStorageService fileStorageService,
     IEntityRepository<Asset> assetRepository    
 ) : IGetEntityUseCase<AssetDto> {
-    public async Task<AssetDto?> Handle(Guid assetId, CancellationToken ct)
+    public async Task<AssetDto?> Handle(Guid animationSetId, CancellationToken ct)
     {
-        var assetEntity = await assetRepository.GetByIdAsync(assetId);
+        var assetEntity = await assetRepository.GetByIdAsync(animationSetId);
         if (assetEntity == null)
         {
-            await Console.Error.WriteLineAsync($"Asset entity with id {assetId} not found.");
+            await Console.Error.WriteLineAsync($"Asset entity with id {animationSetId} not found.");
             return null;
         }
 
@@ -28,7 +28,7 @@ public class GetAssetUseCase(
         }
         catch (FileNotFoundException)
         {
-            await Console.Error.WriteLineAsync($"File {assetId} not found at path {assetEntity.Path}.");
+            await Console.Error.WriteLineAsync($"File {animationSetId} not found at path {assetEntity.Path}.");
             return null;
         }
 

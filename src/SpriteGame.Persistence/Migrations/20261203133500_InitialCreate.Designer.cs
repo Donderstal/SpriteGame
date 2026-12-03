@@ -12,7 +12,7 @@ using SpriteGame.Persistence;
 namespace SpriteGame.Persistence.Migrations
 {
     [DbContext(typeof(SpriteGameDbContext))]
-    [Migration("20261102125701_InitialCreate")]
+    [Migration("20261203133500_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -31,6 +31,9 @@ namespace SpriteGame.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<Guid>("AnimationSetId")
+                        .HasColumnType("uuid");
+
                     b.Property<int>("Direction")
                         .HasColumnType("integer");
 
@@ -42,6 +45,8 @@ namespace SpriteGame.Persistence.Migrations
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AnimationSetId");
 
                     b.ToTable("Animations");
                 });
@@ -72,6 +77,21 @@ namespace SpriteGame.Persistence.Migrations
                     b.HasIndex("AnimationId");
 
                     b.ToTable("AnimationFrames");
+                });
+
+            modelBuilder.Entity("SpriteGame.Domain.Entities.Animations.AnimationSet", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("AnimationSets");
                 });
 
             modelBuilder.Entity("SpriteGame.Domain.Entities.Assets.Asset", b =>
@@ -606,13 +626,13 @@ namespace SpriteGame.Persistence.Migrations
                     b.ToTable("Sprites");
                 });
 
-            modelBuilder.Entity("SpriteGame.Domain.Entities.Sprites.SpriteAnimation", b =>
+            modelBuilder.Entity("SpriteGame.Domain.Entities.Sprites.SpriteAnimationSets", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("AnimationId")
+                    b.Property<Guid>("AnimationSetId")
                         .HasColumnType("uuid");
 
                     b.Property<Guid>("SpriteId")
@@ -620,11 +640,22 @@ namespace SpriteGame.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AnimationId");
+                    b.HasIndex("AnimationSetId");
 
                     b.HasIndex("SpriteId");
 
-                    b.ToTable("SpriteAnimations");
+                    b.ToTable("SpriteAnimationSets");
+                });
+
+            modelBuilder.Entity("SpriteGame.Domain.Entities.Animations.Animation", b =>
+                {
+                    b.HasOne("SpriteGame.Domain.Entities.Animations.AnimationSet", "AnimationSet")
+                        .WithMany("Animations")
+                        .HasForeignKey("AnimationSetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AnimationSet");
                 });
 
             modelBuilder.Entity("SpriteGame.Domain.Entities.Animations.AnimationFrame", b =>
@@ -924,11 +955,11 @@ namespace SpriteGame.Persistence.Migrations
                     b.Navigation("SpriteSheet");
                 });
 
-            modelBuilder.Entity("SpriteGame.Domain.Entities.Sprites.SpriteAnimation", b =>
+            modelBuilder.Entity("SpriteGame.Domain.Entities.Sprites.SpriteAnimationSets", b =>
                 {
-                    b.HasOne("SpriteGame.Domain.Entities.Animations.Animation", "Animation")
+                    b.HasOne("SpriteGame.Domain.Entities.Animations.AnimationSet", "AnimationSet")
                         .WithMany()
-                        .HasForeignKey("AnimationId")
+                        .HasForeignKey("AnimationSetId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -938,7 +969,7 @@ namespace SpriteGame.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Animation");
+                    b.Navigation("AnimationSet");
 
                     b.Navigation("Sprite");
                 });
@@ -946,6 +977,11 @@ namespace SpriteGame.Persistence.Migrations
             modelBuilder.Entity("SpriteGame.Domain.Entities.Animations.Animation", b =>
                 {
                     b.Navigation("Frames");
+                });
+
+            modelBuilder.Entity("SpriteGame.Domain.Entities.Animations.AnimationSet", b =>
+                {
+                    b.Navigation("Animations");
                 });
 
             modelBuilder.Entity("SpriteGame.Domain.Entities.Events.Event", b =>

@@ -1,3 +1,4 @@
+using Editor.Features.AnimationSets;
 using Editor.Features.Assets;
 using Editor.Features.Sprites;
 
@@ -9,7 +10,8 @@ public static class EndpointRouteBuilderExtensions
     {
         var baseApiRoute = endpointBuilder.MapGroup("/api");
 
-        baseApiRoute.MapAssetEndpoints()
+        baseApiRoute.MapAnimationSetEndpoints()
+            .MapAssetEndpoints()
             .MapSpriteEndpoints()
             .DisableAntiforgery();
     }

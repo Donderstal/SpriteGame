@@ -1,0 +1,10 @@
+info:
+  name: animationSets
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit
+  variables:
+    - name: baseAnimationSetsUrl
+      value: "{{baseUrl}}/animation-sets"

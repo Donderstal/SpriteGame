@@ -13,17 +13,17 @@ public class GetSpriteUseCase(
     IEntityRepository<Sprite> spriteRepository,
     IEntityRepository<Animation> animationRepository
 ) : IGetEntityUseCase<SpriteDto> {
-    public async Task<SpriteDto?> Handle(Guid spriteId, CancellationToken cancellationToken) 
+    public async Task<SpriteDto?> Handle(Guid animationSetId, CancellationToken cancellationToken) 
     {
         var spriteEntity = await spriteRepository.GetByIdAsync(
-            spriteId, 
+            animationSetId, 
             sprite => sprite.SpriteSheet,
             sprite => sprite.SpriteAnimations
         );
         
         if (spriteEntity == null)
         {
-            await Console.Error.WriteLineAsync($"Sprite entity with id {spriteId} not found.");
+            await Console.Error.WriteLineAsync($"Sprite entity with id {animationSetId} not found.");
             return null;
         }
 

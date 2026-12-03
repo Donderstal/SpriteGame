@@ -9,7 +9,7 @@ public class PutSpriteUseCase(
     IEntityRepository<Asset> assetRepository,
     IEntityRepository<Sprite> spriteRepository
 ) {
-    public async Task Handle(Guid id, UpsertSpriteRequest request, CancellationToken ct)
+    public async Task Handle(Guid id, SpriteRequest request, CancellationToken ct)
     {
         var spriteSheet = await assetRepository.GetByIdAsync(request.SpriteSheetId);
         if (spriteSheet == null)

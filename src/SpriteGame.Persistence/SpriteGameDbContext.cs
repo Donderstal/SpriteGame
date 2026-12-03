@@ -13,6 +13,7 @@ public class SpriteGameDbContext(DbContextOptions<SpriteGameDbContext> options) 
 {
     public DbSet<Animation> Animations { get; set; }
     public DbSet<AnimationFrame> AnimationFrames { get; set; }
+    public DbSet<AnimationSet> AnimationSets { get; set; }
     public DbSet<Asset> Assets { get; set; }
     
     public DbSet<Condition> Conditions { get; set; }
@@ -38,7 +39,7 @@ public class SpriteGameDbContext(DbContextOptions<SpriteGameDbContext> options) 
     public DbSet<Player> Players { get; set; }
     public DbSet<PlayerInteractions> PlayerInteractions { get; set; }
     
-    public DbSet<SpriteAnimation> SpriteAnimations { get; set; }
+    public DbSet<SpriteAnimationSets> SpriteAnimationSets { get; set; }
     public DbSet<Sprite> Sprites { get; set; }
     public DbSet<StaticMapLayer> StaticMapLayers { get; set; }
     

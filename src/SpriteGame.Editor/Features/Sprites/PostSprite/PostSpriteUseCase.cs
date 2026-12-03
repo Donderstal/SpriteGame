@@ -10,7 +10,7 @@ public class PostSpriteUseCase(
     IEntityRepository<Asset> assetRepository,
     IEntityRepository<Sprite> spriteRepository
 ) {
-    public async Task<Guid> Handle(UpsertSpriteRequest request, CancellationToken ct)
+    public async Task<Guid> Handle(SpriteRequest request, CancellationToken ct)
     {
         var spriteSheet = await assetRepository.GetByIdAsync(request.SpriteSheetId);
         if (spriteSheet == null)
@@ -18,7 +18,7 @@ public class PostSpriteUseCase(
             throw new EntityNotFoundException("Sprite sheet does not exist");
         }
 
-        var sprite = request.ToSprite();
+        var sprite = request.ToEntity();
         
         var id = spriteRepository.Add(sprite);
         await spriteRepository.SaveChangesAsync(ct);

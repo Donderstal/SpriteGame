@@ -13,7 +13,7 @@ public static class PostSpriteEndpoint
         return endpointGroupBuilder;
     }
 
-    private static async Task<IResult> HandleRequest([FromBody] UpsertSpriteRequest request, PostSpriteUseCase useCase, CancellationToken ct)
+    private static async Task<IResult> HandleRequest([FromBody] SpriteRequest request, PostSpriteUseCase useCase, CancellationToken ct)
     {
         Guid newId;
         try

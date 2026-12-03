@@ -8,3 +8,10 @@ This project is setup with Aspire as an orchestrator.
 ```sh
 aspire run
 ```
+
+## EF Migrations
+Run EF migrations from the SpriteGame.Editor folder. Then run the following command to create a migration:
+```sh
+dotnet ef migrations add <my-migration-name> --project ../SpriteGame.Persistence/SpriteGame.Persistence.csproj
+```
+

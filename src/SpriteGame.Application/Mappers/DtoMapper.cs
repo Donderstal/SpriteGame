@@ -16,8 +16,11 @@ public static class DtoMapper
             [.. animation.Frames.Select(frame => frame.ToAnimationFrameDto())]
         ); 
     
-    public static AnimationFrameDto ToAnimationFrameDto(this AnimationFrame frame)
+    private static AnimationFrameDto ToAnimationFrameDto(this AnimationFrame frame)
         => new(frame.Id, frame.X, frame.Y, frame.Width, frame.Height);
+ 
+    public static AnimationSetDto ToAnimationSetDto(this AnimationSet animationSet)
+        => new(animationSet.Id, animationSet.Name, [.. animationSet.Animations.Select(animation => animation.ToAnimationDto())]);
     
     public static AssetDto ToAssetDto(this Asset asset, string base64File) 
         => new(asset.Id, asset.Name, asset.Type, base64File);

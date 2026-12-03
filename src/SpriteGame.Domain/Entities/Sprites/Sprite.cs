@@ -18,5 +18,5 @@ public class Sprite : IEntity
     public int? BlockedAreaWidth { get; set; }
     public int? BlockedAreaHeight { get; set; }
 
-    public ICollection<SpriteAnimation> SpriteAnimations { get; } = new List<SpriteAnimation>();
+    public ICollection<SpriteAnimationSets> SpriteAnimations { get; } = new List<SpriteAnimationSets>();
 }

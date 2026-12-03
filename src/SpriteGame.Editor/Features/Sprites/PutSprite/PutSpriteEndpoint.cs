@@ -11,7 +11,7 @@ public static class PutSpriteEndpoint
         return endpointGroupBuilder;
     }
 
-    private static async Task<IResult> HandleRequest([FromRoute] Guid spriteId, [FromBody] UpsertSpriteRequest request, PutSpriteUseCase useCase, CancellationToken ct)
+    private static async Task<IResult> HandleRequest([FromRoute] Guid spriteId, [FromBody] SpriteRequest request, PutSpriteUseCase useCase, CancellationToken ct)
     {
         try
         {

@@ -1,0 +1,76 @@
+info:
+  name: PostAnimationSet
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseAnimationSetsUrl}}"
+  body:
+    type: json
+    data: |-
+      {
+        "Name": "Nice-Animation=Set",
+        "Animations": [
+          {
+            "Name": "Walk-Down",
+            "Type": 0,
+            "Direction": 0,
+            
+            "Frames": [
+              {
+                "X": 1,
+                "Y": 1,
+                "Width": 2,
+                "Height": 2
+              },
+              {
+                "X": 2,
+                "Y": 2,
+                "Width": 2,
+                "Height": 2
+              },
+              {
+                "X": 3,
+                "Y": 3,
+                "Width": 2,
+                "Height": 2
+              }
+            ]
+          },
+          {
+            "Name": "Walk-Up",
+            "Type": 0,
+            "Direction": 3,
+            
+            "Frames": [
+              {
+                "X": 10,
+                "Y": 10,
+                "Width": 2,
+                "Height": 2
+              },
+              {
+                "X": 20,
+                "Y": 20,
+                "Width": 2,
+                "Height": 2
+              },
+              {
+                "X": 30,
+                "Y": 30,
+                "Width": 2,
+                "Height": 2
+              }
+            ]
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

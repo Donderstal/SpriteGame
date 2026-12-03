@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Editor.Features.Sprites;
 
-public record UpsertSpriteRequest(
+public record SpriteRequest(
     [Required] Guid SpriteSheetId, 
     
     [Required] string Name,
