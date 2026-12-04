@@ -5,7 +5,7 @@ info:
 
 http:
   method: DELETE
-  url: "{{baseAnimationSetsUrl}}/01a1ca02-a81a-7c90-86aa-4de7ac8bb68a"
+  url: "{{baseAnimationSetsUrl}}/01a23c3f-fb13-7be3-a227-faa72d501ca9"
   auth: inherit
 
 settings:

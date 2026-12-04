@@ -7,4 +7,4 @@ request:
   auth: inherit
   variables:
     - name: baseUrl
-      value: http://editor-api-spritegame.dev.localhost:5102/api
+      value: http://editor-api-spritegame.dev.localhost:5101/api
