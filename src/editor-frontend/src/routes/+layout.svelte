@@ -1,6 +1,8 @@
 <script lang="ts">
-	import favicon from '#lib/assets/favicon.svg';
+	import '../global.css'
+	import favicon from '/assets/favicon.svg';
 	import type { LayoutProps } from './$types';
+	import Header from "#lib/components/Header.svelte";
 
 	let { children }: LayoutProps = $props();
 </script>
@@ -9,15 +11,23 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<nav>
-	<a href="/">Home</a>
-	<a href="/about">About</a>
-</nav>
-
-{@render children()}
-
-<div>This is a footer</div>	
+<div class="main-container" >
+	<div>
+		<Header text={"Sprite and Map Editor"}/>
+	</div>
+	
+	{@render children()}
+</div>
 
 <style>
-	
+	.main-container {
+		display: flex;
+		flex-direction: column;
+		background-color: var(--color-secondary-dark) var(--background-position-default);
+		z-index:0;
+	}
+
+	div {
+		background-color: transparent;
+	}
 </style>

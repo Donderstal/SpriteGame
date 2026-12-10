@@ -1,0 +1,73 @@
+@font-face {
+    font-family: 'Stormfaze';
+    src: url('/fonts/stormfaze.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Retro Gaming';
+    src: url('/fonts/Retro_Gaming.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Fipps Regular';
+    src: url('/fonts/Fipps-Regular.otf') format('truetype');
+}
+
+:root {
+    --color-primary-light: #DEFFF2;
+    --color-primary-dark: #00FF9E;
+    --color-secondary-light: #D82BBA;
+    --color-secondary-dark: #640053;
+    --color-tertiary: #00384D;    
+    
+    --color-disabled-light: grey;
+    --color-disabled-dark: grey;
+    --color-white: #FFFFFF;
+    
+    --font-retro: 'Retro Gaming', Fallback, sans-serif;
+    --font-stormfaze: 'Stormfaze', Fallback, sans-serif;
+    --font-fipps: 'Fipps Regular', Fallback, sans-serif;
+    --font-lucida: "Lucida Console", Courier, monospace;
+    
+    --font-size-header: 10vh;
+    --font-size-large: 5vh;
+    --font-size-medium: 3vh;
+    --font-size-small: 2.6vh;
+    --font-size-tiny: 1.3vh;
+    
+    --box-shadow-default: .5vh .5vh .25vh;
+    --box-shadow-active: 1vh 1vh .25vh;
+    
+    --background-position-default: 0% 0% no-repeat padding-box;
+    
+    @media only screen and (max-width: 600px) {
+        --button-small-width: 20vw;
+        --button-small-height: 4vh;
+        --button-medium-width: 40vw;
+        --button-medium-height: 8vh;
+        --button-large-width: 60vw;
+        --button-large-height: 12vh;
+    }
+    @media only screen and (min-width: 601px) and (max-width: 1200px) {
+        --button-small-width: 10vw;
+        --button-small-height: 5vh;
+        --button-medium-width: 15vw;
+        --button-medium-height: 7.5vh;
+        --button-large-width: 20vw;
+        --button-large-height: 10vh;
+    }
+    @media only screen and (min-width: 1201px) {
+        --button-small-width: 7.5vw;
+        --button-small-height: 4vh;
+        --button-medium-width: 11.25vw;
+        --button-medium-height: 6vh;
+        --button-large-width: 15vw;
+        --button-large-height: 8vh;
+    }
+}
+
+body {
+    background-color: var(--color-tertiary);
+    color: var(--color-white);
+    text-align: center;
+}
