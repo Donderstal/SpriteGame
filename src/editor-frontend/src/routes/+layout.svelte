@@ -2,7 +2,6 @@
 	import '../global.css'
 	import favicon from '/assets/favicon.svg';
 	import type { LayoutProps } from './$types';
-	import Header from "#lib/components/Header.svelte";
 
 	let { children }: LayoutProps = $props();
 </script>
@@ -11,11 +10,7 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<div class="main-container" >
-	<div>
-		<Header text={"Sprite and Map Editor"}/>
-	</div>
-	
+<div class="main-container" >	
 	{@render children()}
 </div>
 
@@ -25,6 +20,9 @@
 		flex-direction: column;
 		background-color: var(--color-secondary-dark) var(--background-position-default);
 		z-index:0;
+
+		height: 100vh;
+		overflow: hidden;
 	}
 
 	div {

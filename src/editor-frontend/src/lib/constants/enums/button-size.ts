@@ -1,6 +1,7 @@
 export enum ButtonSize {
     small = 'small',
     medium = 'medium',
-    large = 'large'
+    large = 'large',
+    wrapText = 'wrap-text',
 }
 

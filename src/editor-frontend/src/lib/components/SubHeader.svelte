@@ -10,10 +10,10 @@
 
 <style>
     div {
-        font-family: var(--font-fipps), sans-serif;
+        font-family: var(--font-stormfaze), sans-serif;
         font-size: var(--font-size-large);
         text-align: center;
-        color: var(--color-secondary-light);
+        color: var(--color-primary-light);
         margin: 1vh auto;
     }
 </style>

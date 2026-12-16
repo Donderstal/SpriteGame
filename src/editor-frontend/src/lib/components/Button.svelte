@@ -34,21 +34,29 @@
         border: none;
     }
     
+    .btn-wrap-text {
+        height: var(--button-small-height);
+        font-size: var(--font-size-small);
+    }
+
     .btn-small {
         width: var(--button-small-width);
         height: var(--button-small-height);
+        font-size: var(--font-size-small);
     }
 
     .btn-medium {
         width: var(--button-medium-width);
         height: var(--button-medium-height);
+        font-size: var(--font-size-small);
     }
-    
+
     .btn-large {
         width: var(--button-large-width);
         height: var(--button-large-height);
+        font-size: var(--font-size-medium);
     }
-
+    
     .active {
         background: var(--color-secondary-light) var(--background-position-default);
         box-shadow: var(--box-shadow-default) var(--color-secondary-dark);
@@ -69,6 +77,7 @@
 
 <div>
     <button
+        type="button"
         class="btn-{buttonSize} {clickable ? 'active' : 'inactive'}"
         onclick={handleClick}>  
         {text} 
