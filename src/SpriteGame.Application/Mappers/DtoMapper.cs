@@ -22,13 +22,12 @@ public static class DtoMapper
     public static AnimationSetDto ToAnimationSetDto(this AnimationSet animationSet)
         => new(animationSet.Id, animationSet.Name, [.. animationSet.Animations.Select(animation => animation.ToAnimationDto())]);
     
-    public static AssetDto ToAssetDto(this Asset asset, string base64File) 
-        => new(asset.Id, asset.Name, asset.Type, base64File);
+    public static AssetDto ToAssetDto(this Asset asset) 
+        => new(asset.Id, asset.Name, asset.Path, asset.Type);
 
-    public static SpriteDto ToSpriteDto(this Sprite sprite, string spriteSheetBase64, List<AnimationDto> animations)
+    public static SpriteDto ToSpriteDto(this Sprite sprite, List<AnimationDto> animations)
         => new(
             sprite.Id,
-            spriteSheetBase64,
             sprite.Name,
             sprite.HasCollision,
             sprite.VerticallyAligned,

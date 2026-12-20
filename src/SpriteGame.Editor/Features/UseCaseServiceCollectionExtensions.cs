@@ -1,6 +1,7 @@
 using Editor.Features.AnimationSets;
 using Editor.Features.Assets;
 using Editor.Features.Sprites;
+using SpriteGame.Application.Features.Files;
 
 namespace Editor.Features;
 
@@ -10,6 +11,7 @@ internal static class UseCaseServiceCollectionExtensions
     {
         services.AddAnimationSetUseCases()
             .AddAssetUseCases()
+            .AddFileUseCases()
             .AddSpriteUseCases();
         
         return services;

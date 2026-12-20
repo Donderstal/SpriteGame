@@ -6,6 +6,6 @@ public record AssetDto(
     Guid Id,
     
     string Name,
-    AssetType Type,
-    string Base64
+    string Path,
+    AssetType Type
 );

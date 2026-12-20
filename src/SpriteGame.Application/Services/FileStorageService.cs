@@ -37,12 +37,13 @@ public class FileStorageService
         return filePath;
     }
 
-    public async Task<string> GetFileAsBase64(string path, CancellationToken ct)
+    public void ValidateFileExists(string path)
     {
         ValidateFileStoragePath();
-        
-        var file = await File.ReadAllBytesAsync(path, ct);
-        return Convert.ToBase64String(file);
+        if (!File.Exists(path))
+        {
+            throw new FileStorageException($"File not found at path: {path}");
+        }
     }
 
     public void DeleteFile(string fileName)

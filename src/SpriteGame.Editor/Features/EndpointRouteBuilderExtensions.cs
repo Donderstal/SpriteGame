@@ -1,6 +1,7 @@
 using Editor.Features.AnimationSets;
 using Editor.Features.Assets;
 using Editor.Features.Sprites;
+using SpriteGame.Application.Features.Files;
 
 namespace Editor.Features;
 
@@ -12,6 +13,7 @@ public static class EndpointRouteBuilderExtensions
 
         baseApiRoute.MapAnimationSetEndpoints()
             .MapAssetEndpoints()
+            .MapFileEndpoints()
             .MapSpriteEndpoints()
             .DisableAntiforgery();
     }

@@ -13,26 +13,21 @@ public class GetSpriteUseCase(
     IEntityRepository<Sprite> spriteRepository,
     IEntityRepository<Animation> animationRepository
 ) : IGetEntityUseCase<SpriteDto> {
-    public async Task<SpriteDto?> Handle(Guid animationSetId, CancellationToken cancellationToken) 
+    public async Task<SpriteDto?> Handle(Guid id, CancellationToken cancellationToken) 
     {
         var spriteEntity = await spriteRepository.GetByIdAsync(
-            animationSetId, 
+            id, 
             sprite => sprite.SpriteSheet,
             sprite => sprite.SpriteAnimations
         );
         
         if (spriteEntity == null)
         {
-            await Console.Error.WriteLineAsync($"Sprite entity with id {animationSetId} not found.");
+            await Console.Error.WriteLineAsync($"Sprite entity with id {id} not found.");
             return null;
         }
 
-        var spriteSheetBase64 = await fileStorageService.GetFileAsBase64(spriteEntity.SpriteSheet.Path, cancellationToken);
-        if (string.IsNullOrEmpty(spriteSheetBase64))
-        {
-            await Console.Error.WriteLineAsync($"File {spriteEntity.SpriteSheet.Id} not found at path {spriteEntity.SpriteSheet.Path}.");
-            return null;
-        }
+        fileStorageService.ValidateFileExists(spriteEntity.SpriteSheet.Path);
 
         var animationIds = spriteEntity.SpriteAnimations.Select(spriteAnimation => spriteAnimation.Id);
         var animations = (
@@ -41,6 +36,6 @@ public class GetSpriteUseCase(
             spriteAnimation => spriteAnimation.ToAnimationDto()
         ).ToList();
 
-        return spriteEntity.ToSpriteDto(spriteSheetBase64, animations);
+        return spriteEntity.ToSpriteDto(animations);
     }
 }
