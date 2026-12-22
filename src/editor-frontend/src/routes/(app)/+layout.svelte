@@ -1,12 +1,16 @@
-<script>
-import {ButtonSize} from "#lib/constants/enums/button-size.ts";
-import NavButton from "#lib/components/NavButton.svelte";
-import SubHeader from "#lib/components/SubHeader.svelte";
-import Button from "#lib/components/Button.svelte";
-import { page } from '$app/state';
+<script lang="ts">
+    import {ButtonSize} from "#lib/constants/enums/button-size.ts";
+    import NavButton from "#lib/components/NavButton.svelte";
+    import SubHeader from "#lib/components/SubHeader.svelte";
+    import Button from "#lib/components/Button.svelte";
+    
+    import { page } from '$app/state';
+    import type { LayoutProps } from '../$types';
 
-const urlSplit = page.url.href.split('/')
-const title = urlSplit[urlSplit.length - 1];
+    let { children }: LayoutProps = $props();
+    
+    const urlSplit = page.url.href.split('/')
+    const title = urlSplit[urlSplit.length - 1];
 </script>
 
 <div class="page">
@@ -20,12 +24,14 @@ const title = urlSplit[urlSplit.length - 1];
 
         <div class="left-column middle-row">
             <div class="editor-wrapper">
-                
+                {@render children()}
             </div>
         </div>
 
         <div class="right-column middle-row">
             <div class="button-wrapper">
+                <Button buttonSize={ButtonSize.small} text={"Add"} action={()=>{alert("Add")}} />
+                <Button buttonSize={ButtonSize.small} text={"Delete"} action={()=>{alert("Delete")}} />
                 <Button buttonSize={ButtonSize.small} text={"Revert"} action={()=>{alert("Revert")}} />
                 <Button buttonSize={ButtonSize.small} text={"Save"} action={()=>{alert("Save")}} />
             </div>

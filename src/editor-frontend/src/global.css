@@ -66,8 +66,18 @@
     }
 }
 
+html,
+body {
+    margin: 0;
+    height: 100%;
+}
+
 body {
     background-color: var(--color-tertiary);
     color: var(--color-white);
     text-align: center;
+}
+
+a { 
+    text-decoration: none; 
 }
