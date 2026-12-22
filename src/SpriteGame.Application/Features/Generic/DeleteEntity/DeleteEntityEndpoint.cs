@@ -20,7 +20,7 @@ public static class DeleteEntityEndpoint
         var deletedFile = await useCase.Handle(id, ct);
         
         return deletedFile 
-            ? Results.Ok()
+            ? Results.NoContent()
             : Results.NotFound();
     }
 }

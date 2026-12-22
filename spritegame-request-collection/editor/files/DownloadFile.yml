@@ -1,0 +1,16 @@
+info:
+  name: DownloadFile
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseFilesUrl}}/01a29332-ca61-7d84-8116-34b461807817"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

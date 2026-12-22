@@ -22,6 +22,6 @@ public static class GetAnimationEndpoint
         
         return animationDto == null
             ? Results.NotFound()
-            : Results.Ok(new GetEntityResponse<AnimationDto>(animationDto));
+            : Results.Ok(animationDto);
     }
 }

@@ -22,6 +22,6 @@ public static class GetEntityEndpoint
         
         return dto == null 
             ? Results.NotFound() 
-            : Results.Ok(new GetEntityResponse<TDto>(dto));
+            : Results.Ok(dto);
     }
 }

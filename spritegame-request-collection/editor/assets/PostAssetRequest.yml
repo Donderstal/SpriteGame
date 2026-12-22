@@ -16,7 +16,7 @@ http:
         contentType: image/png
       - name: Name
         type: text
-        value: My-File-5
+        value: My-File-5.png
       - name: Type
         type: text
         value: "0"
