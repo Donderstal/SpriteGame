@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Editor.Features.AnimationSets.Requests;
 using Editor.Mappers;
 using SpriteGame.Domain.Entities.Animations;
@@ -13,14 +14,14 @@ public class PutAnimationSetUseCase(
     public async Task Handle(Guid animationSetId, AnimationSetRequest request, CancellationToken ct)
     {
         var existingAnimationSet = await animationSetRepository.GetByIdAsync(animationSetId);
-        if (existingAnimationSet == null)
+        if (existingAnimationSet is null)
         {
             throw new EntityNotFoundException("AnimationSet does not exist");
         }
         
         var existingAnimations = await animationRepository.GetByExpressionAsync(
             animation => animation.AnimationSetId == animationSetId,
-            animation => animation.Frames
+            query => query.Include(animation => animation.Frames)
         );
         
         animationRepository.DeleteRange(existingAnimations);

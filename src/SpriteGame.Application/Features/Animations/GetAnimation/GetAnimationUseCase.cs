@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using SpriteGame.Application.Dtos;
 using SpriteGame.Application.Mappers;
 using SpriteGame.Domain.Entities.Animations;
@@ -12,10 +13,10 @@ public class GetAnimationUseCase(
     {
         var animationEntity = await animationRepository.GetByIdAsync(
             animationId, 
-            animation => animation.Frames
+            query => query.Include(animation => animation.Frames)
         );
 
-        if (animationEntity == null)
+        if (animationEntity is null)
         {
             await Console.Error.WriteLineAsync($"Animation entity with id {animationEntity} not found.");
             return null;

@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using SpriteGame.Application.Dtos;
 using SpriteGame.Application.Features.Generic.GetEntity;
 using SpriteGame.Application.Mappers;
@@ -17,11 +18,12 @@ public class GetSpriteUseCase(
     {
         var spriteEntity = await spriteRepository.GetByIdAsync(
             id, 
-            sprite => sprite.SpriteSheet,
-            sprite => sprite.SpriteAnimations
+            query => query
+                .Include(sprite => sprite.SpriteSheet)
+                .Include(sprite => sprite.SpriteAnimations)
         );
         
-        if (spriteEntity == null)
+        if (spriteEntity is null)
         {
             await Console.Error.WriteLineAsync($"Sprite entity with id {id} not found.");
             return null;

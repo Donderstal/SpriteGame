@@ -21,10 +21,10 @@ public class EntityRepository<T>(SpriteGameDbContext dbContext) : IEntityReposit
     /// Get a single T entity by id
     /// </summary>
     /// <param name="id">Guid id to match</param>
-    /// <param name="includeProperties">entity => entity.childEntity</param>
-    public async Task<T?> GetByIdAsync(Guid id, params Expression<Func<T, object>>[] includeProperties)
+    /// <param name="include">Optional eager loading, e.g. q => q.Include(x => x.Children).ThenInclude(c => c.Items)</param>
+    public async Task<T?> GetByIdAsync(Guid id, Func<IQueryable<T>, IQueryable<T>>? include = null)
     {
-        var query = IncludeProperties(dbContext.Set<T>(), includeProperties);
+        var query = BuildQuery(include);
         return await query.SingleOrDefaultAsync(entity => entity.Id == id);
     }
 
@@ -32,22 +32,22 @@ public class EntityRepository<T>(SpriteGameDbContext dbContext) : IEntityReposit
     /// Get a list of T entities by a filter expression
     /// </summary>
     /// <param name="predicate">entity => entity.property == value</param>
-    /// <param name="includeProperties">entity => entity.childEntity</param>
+    /// <param name="include">Optional eager loading, e.g. q => q.Include(x => x.Children).ThenInclude(c => c.Items)</param>
     public Task<List<T>> GetByExpressionAsync(
         Expression<Func<T, bool>> predicate,
-        params Expression<Func<T, object>>[] includeProperties)
+        Func<IQueryable<T>, IQueryable<T>>? include = null)
     {
-        var query = IncludeProperties(dbContext.Set<T>(), includeProperties);
+        var query = BuildQuery(include);
         return query.Where(predicate).ToListAsync();
     }
 
     /// <summary>
     /// Get all known T entities
     /// </summary>
-    /// <param name="includeProperties">entity => entity.childEntity</param>
-    public async Task<List<T>> GetAllAsync(params Expression<Func<T, object>>[] includeProperties)
+    /// <param name="include">Optional eager loading, e.g. q => q.Include(x => x.Children).ThenInclude(c => c.Items)</param>
+    public async Task<List<T>> GetAllAsync(Func<IQueryable<T>, IQueryable<T>>? include = null)
     {
-        var query = IncludeProperties(dbContext.Set<T>(), includeProperties);
+        var query = BuildQuery(include);
         return await query.ToListAsync();
     }
 
@@ -71,13 +71,9 @@ public class EntityRepository<T>(SpriteGameDbContext dbContext) : IEntityReposit
         await dbContext.SaveChangesAsync(ct);
     }
     
-    private static IQueryable<T> IncludeProperties(
-        IQueryable<T> query,
-        params Expression<Func<T, object>>[] includeProperties)
+    private IQueryable<T> BuildQuery(Func<IQueryable<T>, IQueryable<T>>? include)
     {
-        return includeProperties.Aggregate(
-            query, 
-            (current, includeProperty) => current.Include(includeProperty)
-        );
+        IQueryable<T> query = dbContext.Set<T>();
+        return include is null ? query : include(query);
     }
 }

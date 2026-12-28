@@ -9,14 +9,14 @@ public interface IEntityRepository<T> where T : class, IEntity
     
     void AddRange(IEnumerable<T> entities);
     
-    Task<T?> GetByIdAsync(Guid id, params Expression<Func<T, object>>[] includeProperties);
+    Task<T?> GetByIdAsync(Guid id, Func<IQueryable<T>, IQueryable<T>>? include = null);
 
     Task<List<T>> GetByExpressionAsync(
         Expression<Func<T, bool>> predicate,
-        params Expression<Func<T, object>>[] includeProperties
+        Func<IQueryable<T>, IQueryable<T>>? include = null
     );
 
-    Task<List<T>> GetAllAsync(params Expression<Func<T, object>>[] includeProperties);
+    Task<List<T>> GetAllAsync(Func<IQueryable<T>, IQueryable<T>>? include = null);
     
     void Delete(T entity);
     
