@@ -1,5 +1,6 @@
 using Editor.Features.Assets.DeleteAsset;
 using Editor.Features.Assets.GetAsset;
+using Editor.Features.Assets.GetAssets;
 using Editor.Features.Assets.GetAssetsByType;
 using Editor.Features.Assets.PostAsset;
 
@@ -11,6 +12,7 @@ internal static class AssetUseCaseServiceCollectionExtensions
     {
         services.AddScoped<DeleteAssetUseCase>()
             .AddScoped<GetAssetUseCase>()
+            .AddScoped<GetAssetsUseCase>()
             .AddScoped<GetAssetsByTypeUseCase>()
             .AddScoped<PostAssetUseCase>();
         

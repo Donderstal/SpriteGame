@@ -1,9 +1,11 @@
 using Editor.Features.Assets.DeleteAsset;
 using Editor.Features.Assets.GetAsset;
+using Editor.Features.Assets.GetAssets;
 using Editor.Features.Assets.GetAssetsByType;
 using Editor.Features.Assets.PostAsset;
 using SpriteGame.Application.Dtos;
 using SpriteGame.Application.Features.Generic.DeleteEntity;
+using SpriteGame.Application.Features.Generic.GetEntities;
 using SpriteGame.Application.Features.Generic.GetEntity;
 using SpriteGame.Domain.Constants;
 
@@ -15,6 +17,7 @@ public static class AssetRouteGroupBuilderExtensions
     {
         builder.MapGroup("/assets")
             .MapDeleteEndpoint<DeleteAssetUseCase>()
+            .MapGetAllEndpoint<GetAssetsUseCase, List<AssetDto>>()
             .MapGetEndpoint<GetAssetUseCase, AssetDto>(EndpointNameConstants.GetAsset)
             .MapGetAssetsByTypeEndpoint()
             .MapPostAssetEndpoint();
