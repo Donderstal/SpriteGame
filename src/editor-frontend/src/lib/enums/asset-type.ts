@@ -9,3 +9,5 @@ export enum AssetType {
     Music,
     SoundEffect
 }
+export const assetTypeLabel = (type: AssetType) =>
+    AssetType[type].replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^Ui /, "UI ");

@@ -14,10 +14,10 @@ public static class GetEntitiesEndpoint
         return endpointGroupBuilder;
     }
     
-    private static async Task<IResult> HandleRequest<TUseCase, TDtoList>([FromRoute] Guid id, TUseCase useCase, CancellationToken ct) 
+    private static async Task<IResult> HandleRequest<TUseCase, TDtoList>(TUseCase useCase, CancellationToken ct) 
         where TUseCase : IGetEntitiesUseCase<TDtoList>
     {
-        var dto = await useCase.Handle(id, ct);
+        var dto = await useCase.Handle(ct);
         
         return dto == null 
             ? Results.NotFound() 

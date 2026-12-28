@@ -1,6 +1,6 @@
 <script lang="ts">
     import Button from "#lib/components/Button.svelte";
-    import {ButtonSize} from "#lib/constants/enums/button-size.ts";
+    import {ButtonSize} from "#lib/enums/button-size.ts";
     import NavButton from "#lib/components/NavButton.svelte";
     import Header from "#lib/components/Header.svelte";
 </script>

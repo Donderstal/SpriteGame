@@ -1,11 +1,11 @@
 import {RequestMethod} from "#lib/enums/request-method.ts";
 import {apiBaseUrl} from "#lib/constants/endpoints.ts";
 
-async function request<TResponse, TBody = never>(
+async function fetchResource<TBody = never>(
     endpoint: string,
     method: RequestMethod,
     body?: TBody
-): Promise<TResponse> {
+): Promise<Response> {
     const response = await fetch(`${apiBaseUrl}${endpoint}`, {
         method,
         mode: "cors",
@@ -23,6 +23,16 @@ async function request<TResponse, TBody = never>(
         );
     }
 
+    return response;
+}
+
+async function request<TResponse, TBody = never>(
+    endpoint: string,
+    method: RequestMethod,
+    body?: TBody
+): Promise<TResponse> {
+    const response = await fetchResource(endpoint, method, body);
+
     if (response.status === 204) {
         return undefined as TResponse;
     }
@@ -32,6 +42,11 @@ async function request<TResponse, TBody = never>(
 
 export const getResource = <TResponse>(endpoint: string) =>
     request<TResponse>(endpoint, RequestMethod.GET);
+
+export const getBlobResource = async (endpoint: string): Promise<Blob> => {
+    const response = await fetchResource(endpoint, RequestMethod.GET);
+    return response.blob();
+};
 
 export const postResource = <TResponse, TBody>(endpoint: string, body: TBody) =>
     request<TResponse, TBody>(endpoint, RequestMethod.POST, body);

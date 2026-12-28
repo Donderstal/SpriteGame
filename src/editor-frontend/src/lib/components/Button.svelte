@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { ButtonSize } from "#lib/constants/enums/button-size.ts";
+    import type { ButtonSize } from "#lib/enums/button-size.ts";
     
     let {
         buttonSize,
